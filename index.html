@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perumahan Kavling Platinum — Portal Resmi & Pemilihan Ketua RT</title>
+  <meta name="description" content="Portal resmi Perumahan Kavling Platinum. Informasi fasilitas, agenda warga, galeri komunitas, dan E-Voting Pemilihan Ketua RT 19 Desember 2026." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#0B1120',
+              900: '#0F172A',
+              800: '#1E293B',
+              700: '#334155',
+            },
+            platinum: {
+              50: '#F8FAFC',
+              100: '#F1F5F9',
+              200: '#E2E8F0',
+              300: '#CBD5E1',
+              400: '#94A3B8',
+              500: '#64748B',
+            },
+            gold: {
+              300: '#EED484',
+              400: '#E0BD4F',
+              500: '#D4AF37',
+              600: '#B89426',
+              700: '#927219',
+            },
+            merah: {
+              600: '#DC2626',
+              700: '#B91C1C',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'ui-serif', 'Georgia', 'serif'],
+          },
+          boxShadow: {
+            'luxury': '0 20px 50px -15px rgba(11, 17, 32, 0.16)',
+            'gold-glow': '0 10px 30px -8px rgba(212, 175, 55, 0.45)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #0F172A;
+      background-color: #FFFFFF;
+      overflow-x: hidden;
+    }
+
+    .bg-arch-grid {
+      background-image:
+        linear-gradient(to right, rgba(226, 232, 240, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 240, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .glass-nav-top {
+      background: rgba(11, 17, 32, 0.55);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .glass-card-dark {
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(226, 232, 240, 0.14);
+    }
+
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #EED484 0%, #D4AF37 50%, #B89426 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .dropdown-panel {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: all 0.22s ease;
+    }
+    .dropdown-wrapper.open .dropdown-panel,
+    .dropdown-wrapper:hover .dropdown-panel {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Confetti animation for winner */
+    @keyframes confettiFall {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(340px) rotate(720deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: absolute;
+      top: 0;
+      width: 9px;
+      height: 14px;
+      border-radius: 2px;
+      animation: confettiFall 3.2s linear infinite;
+      pointer-events: none;
+    }
+
+    /* Print styling for Berita Acara Digital */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printableBeritaAcara, #printableBeritaAcara * {
+        visibility: visible;
+      }
+      #printableBeritaAcara {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        border: 1px solid #CBD5E1 !important;
+        box-shadow: none !important;
+        padding: 24px !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500/20 selection:text-navy-900">
+
+  <!-- ==================== STICKY GLASSMORPHISM NAVBAR ==================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 glass-nav-top border-b border-white/10 transition-all duration-300 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Brand Logo -->
+        <a href="#beranda" class="flex items-center gap-3 group shrink-0">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-navy-800 to-navy-950 border border-gold-500/50 flex items-center justify-center shadow-lg">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <path d="M14 3L25 12.5L21 15.5L14 9.5L7 15.5L3 12.5L14 3Z" fill="#E2E8F0" />
+              <path d="M14 11.5L20.5 17L14 25L7.5 17L14 11.5Z" stroke="#D4AF37" stroke-width="1.8" fill="rgba(212,175,55,0.18)" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div class="nav-brand-text text-sm sm:text-base font-extrabold tracking-widest text-white transition-colors">
+              KAVLING <span class="text-gold-400">PLATINUM</span>
+            </div>
+            <div class="nav-brand-sub text-[10px] tracking-[0.2em] uppercase text-platinum-300 transition-colors">
+              Portal Resmi Warga
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Navigasi Utama">
+          <a href="#beranda" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-white/90 hover:text-gold-400 transition-colors">Beranda</a>
+          <a href="#keunggulan" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-white/90 hover:text-gold-400 transition-colors">Keunggulan</a>
+
+          <!-- Dropdown Menu: Kegiatan -->
+          <div class="relative dropdown-wrapper" id="kegiatanDropdown">
+            <button type="button" id="kegiatanDropdownBtn" class="nav-link flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-white/90 hover:text-gold-400 transition-colors">
+              <span>Kegiatan</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 transition-transform" id="kegiatanChevron"></i>
+            </button>
+            <div class="dropdown-panel absolute left-0 top-full pt-2.5 w-72 z-50">
+              <div class="bg-white rounded-2xl shadow-luxury border border-platinum-200 p-2">
+                <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-platinum-400">Portal Kegiatan</div>
+                <button type="button" onclick="navigateToSection('pemilihan-rt')" class="w-full text-left flex items-start gap-3 p-3 rounded-xl bg-navy-900/5 hover:bg-navy-900 hover:text-white transition-all group border border-gold-500/30 mb-1">
+                  <div class="w-9 h-9 rounded-lg bg-merah-600/10 text-merah-600 group-hover:bg-merah-600 group-hover:text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="vote" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="text-sm font-bold text-navy-900 group-hover:text-white">Pemilihan RT Baru</span>
+                      <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold uppercase bg-merah-600 text-white">Resmi</span>
+                    </div>
+                    <p class="text-xs text-platinum-500 group-hover:text-platinum-300 mt-0.5">19 Des 2026 • E-Voting</p>
+                  </div>
+                </button>
+                <button type="button" onclick="navigateToSection('agenda-warga')" class="w-full text-left flex items-start gap-3 p-3 rounded-xl hover:bg-platinum-100 transition-colors">
+                  <div class="w-9 h-9 rounded-lg bg-platinum-100 text-navy-800 flex items-center justify-center shrink-0">
+                    <i data-lucide="calendar-days" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <div class="text-sm font-semibold text-navy-900">Agenda Warga</div>
+                    <p class="text-xs text-platinum-500 mt-0.5">Kerja bakti &amp; kegiatan rutin</p>
+                  </div>
+                </button>
+                <button type="button" onclick="navigateToSection('galeri-komunitas')" class="w-full text-left flex items-start gap-3 p-3 rounded-xl hover:bg-platinum-100 transition-colors">
+                  <div class="w-9 h-9 rounded-lg bg-platinum-100 text-navy-800 flex items-center justify-center shrink-0">
+                    <i data-lucide="images" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <div class="text-sm font-semibold text-navy-900">Galeri Komunitas</div>
+                    <p class="text-xs text-platinum-500 mt-0.5">Dokumentasi warga</p>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <a href="#hasil-final" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-white/90 hover:text-gold-400 transition-colors">Hasil &amp; Final</a>
+          <a href="#kontak" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-white/90 hover:text-gold-400 transition-colors">Kontak</a>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2.5">
+          <!-- Cloud Sync Badge -->
+          <div id="cloudStatusBadge" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white/10 text-platinum-200 border border-white/15">
+            <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <span id="cloudStatusText">Menghubungkan...</span>
+          </div>
+
+          <button type="button" onclick="navigateToSection('pemilihan-rt')" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-bold text-xs sm:text-sm shadow-gold-glow hover:brightness-105 transition-all">
+            <i data-lucide="vote" class="w-4 h-4"></i>
+            <span>E-Voting RT</span>
+          </button>
+
+          <button type="button" id="mobileMenuBtn" aria-label="Buka Menu" class="lg:hidden p-2.5 rounded-xl border border-white/20 text-white hover:bg-white/10">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-platinum-200 shadow-2xl">
+      <div class="px-4 py-4 space-y-1.5">
+        <a href="#beranda" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-navy-900 hover:bg-platinum-100">Beranda</a>
+        <a href="#keunggulan" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-navy-900 hover:bg-platinum-100">Keunggulan</a>
+        <div class="rounded-xl border border-platinum-200 bg-platinum-50 p-2 space-y-1">
+          <div class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-platinum-500">Kegiatan</div>
+          <button type="button" onclick="navigateToSection('pemilihan-rt'); closeMobileMenu();" class="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-navy-900 text-white text-sm font-semibold">
+            <span class="flex items-center gap-2"><i data-lucide="vote" class="w-4 h-4 text-gold-400"></i>Pemilihan RT Baru</span>
+            <span class="text-[9px] px-1.5 py-0.5 rounded-full bg-merah-600 text-white uppercase">Resmi</span>
+          </button>
+          <button type="button" onclick="navigateToSection('agenda-warga'); closeMobileMenu();" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-navy-800 hover:bg-white">Agenda Warga</button>
+          <button type="button" onclick="navigateToSection('galeri-komunitas'); closeMobileMenu();" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-navy-800 hover:bg-white">Galeri Komunitas</button>
+        </div>
+        <a href="#hasil-final" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-navy-900 hover:bg-platinum-100">Hasil &amp; Final</a>
+        <a href="#kontak" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-navy-900 hover:bg-platinum-100">Kontak</a>
+        <button type="button" onclick="openAdminModal(); closeMobileMenu();" class="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-navy-200 text-navy-900 text-sm font-semibold mt-2">
+          <i data-lucide="shield-check" class="w-4 h-4 text-gold-600"></i>Panel Panitia (Admin)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="beranda" class="relative min-h-[92svh] flex flex-col justify-between bg-navy-950 overflow-hidden pt-28 pb-12 no-print">
+      <div class="absolute inset-0 z-0">
+        <img
+          src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=80"
+          alt="Perumahan Kavling Platinum"
+          class="w-full h-full object-cover opacity-30 scale-105"
+          onerror="this.style.display='none';"
+        />
+        <div class="absolute inset-0 bg-gradient-to-b from-navy-950/90 via-navy-900/80 to-navy-950"></div>
+        <div class="absolute inset-0 bg-arch-grid"></div>
+        <div class="absolute -top-24 right-0 w-[480px] h-[480px] rounded-full bg-gold-500/10 blur-[120px]"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto py-10">
+        <div class="max-w-3xl">
+          <!-- Shortcut Banner to E-Voting -->
+          <button type="button" onclick="navigateToSection('pemilihan-rt')" class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-card-dark text-platinum-100 hover:border-gold-400/60 transition-all group mb-6">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-merah-600 opacity-80"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-merah-600"></span>
+            </span>
+            <span class="text-xs sm:text-sm font-medium">
+              Pemilihan Ketua RT: <strong class="text-gold-300">19 Desember 2026 • Lapangan Fasum</strong>
+            </span>
+            <i data-lucide="arrow-right" class="w-4 h-4 text-gold-400 group-hover:translate-x-1 transition-transform"></i>
+          </button>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.12] tracking-tight mb-6">
+            Hunian Elegan, Komunitas Harmonis di <span class="text-gold-gradient italic">Kavling Platinum</span>
+          </h1>
+          <p class="text-base sm:text-lg text-platinum-300 leading-relaxed max-w-2xl mb-8">
+            Kawasan residensial modern dengan tata kelola warga yang transparan, sistem keamanan 24 jam, dan portal demokrasi digital untuk Pemilihan Ketua RT secara jujur, adil, transparan, dan demokratis.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-3.5">
+            <button type="button" onclick="navigateToSection('pemilihan-rt')" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-bold text-sm sm:text-base shadow-gold-glow hover:brightness-105 transition-all">
+              <i data-lucide="vote" class="w-5 h-5"></i>
+              <span>Masuk ke E-Voting Pemilihan RT</span>
+            </button>
+            <a href="#hasil-final" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl glass-card-dark text-white font-semibold text-sm sm:text-base hover:bg-white/10 transition-all">
+              <i data-lucide="bar-chart-3" class="w-5 h-5 text-gold-400"></i>
+              <span>Lihat Hasil &amp; Final</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats Bar -->
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mt-6">
+        <div class="glass-card-dark rounded-2xl p-5 sm:p-6 grid grid-cols-2 lg:grid-cols-4 gap-5 shadow-2xl">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center shrink-0">
+              <i data-lucide="users" class="w-5 h-5 text-gold-400"></i>
+            </div>
+            <div>
+              <div class="text-xl sm:text-2xl font-extrabold text-white" id="heroDptVal">100</div>
+              <div class="text-xs text-platinum-300">Target DPT (KK/Unit)</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center shrink-0">
+              <i data-lucide="shield-check" class="w-5 h-5 text-gold-400"></i>
+            </div>
+            <div>
+              <div class="text-xl sm:text-2xl font-extrabold text-white">24/7</div>
+              <div class="text-xs text-platinum-300">Keamanan Terpadu</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center shrink-0">
+              <i data-lucide="lock" class="w-5 h-5 text-gold-400"></i>
+            </div>
+            <div>
+              <div class="text-xl sm:text-2xl font-extrabold text-white">1 Device</div>
+              <div class="text-xs text-platinum-300">1 Suara Rahasia</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center shrink-0">
+              <i data-lucide="file-check-2" class="w-5 h-5 text-gold-400"></i>
+            </div>
+            <div>
+              <div class="text-xl sm:text-2xl font-extrabold text-white">Real-Time</div>
+              <div class="text-xs text-platinum-300">Sinkronisasi Cloud</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== KEUNGGULAN & FASILITAS ==================== -->
+    <section id="keunggulan" class="py-16 lg:py-24 bg-platinum-50 border-b border-platinum-200/80 no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-900/5 border border-navy-900/10 text-navy-800 text-xs font-bold uppercase tracking-widest mb-3">
+            Keunggulan &amp; Fasilitas
+          </div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mb-3">Kenyamanan &amp; Kebersamaan di Kavling Platinum</h2>
+          <p class="text-sm sm:text-base text-platinum-500">Dirancang untuk menghadirkan lingkungan hunian yang aman, sehat, dan berdaya saing.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="reveal bg-white rounded-2xl p-6 border border-platinum-200 shadow-sm hover:shadow-luxury transition-all">
+            <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-4">
+              <i data-lucide="cctv" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-navy-900 text-lg mb-1.5">Keamanan 24 Jam</h3>
+            <p class="text-sm text-platinum-500 leading-relaxed">Sistem satu pintu (One Gate System), petugas keamanan siaga 24 jam, dan CCTV di titik strategis.</p>
+          </div>
+
+          <div class="reveal bg-white rounded-2xl p-6 border border-platinum-200 shadow-sm hover:shadow-luxury transition-all">
+            <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-4">
+              <i data-lucide="landmark" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-navy-900 text-lg mb-1.5">Lapangan Fasum</h3>
+            <p class="text-sm text-platinum-500 leading-relaxed">Ruang serbaguna warga untuk olahraga, senam pagi, silaturahmi, dan lokasi resmi Pemilihan Ketua RT.</p>
+          </div>
+
+          <div class="reveal bg-white rounded-2xl p-6 border border-platinum-200 shadow-sm hover:shadow-luxury transition-all">
+            <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-4">
+              <i data-lucide="trees" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-navy-900 text-lg mb-1.5">Lingkungan Asri</h3>
+            <p class="text-sm text-platinum-500 leading-relaxed">Jalan berpaving rapi, taman hijau terawat, drainase bersih, serta udara segar untuk keluarga Anda.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEKSI UTAMA: PEMILIHAN KETUA RT ==================== -->
+    <section id="pemilihan-rt" class="py-16 lg:py-24 bg-white relative no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+
+        <!-- Official Red-White + Midnight Navy Header Banner -->
+        <div class="relative rounded-3xl overflow-hidden bg-navy-950 text-white border border-gold-500/35 shadow-luxury">
+          <!-- Subtle Red-White Ribbon Top Accent -->
+          <div class="h-2 w-full bg-gradient-to-r from-merah-600 via-white to-merah-600"></div>
+
+          <div class="p-6 sm:p-10 lg:p-12 relative">
+            <div class="absolute inset-0 bg-arch-grid opacity-60 pointer-events-none"></div>
+            <div class="absolute -bottom-20 -right-20 w-72 h-72 rounded-full bg-merah-600/15 blur-[90px] pointer-events-none"></div>
+
+            <div class="relative z-10 grid lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-7">
+                <div class="inline-flex flex-wrap items-center gap-2 mb-4">
+                  <span class="px-3 py-1 rounded-full bg-merah-600 text-white text-[11px] font-extrabold uppercase tracking-wider shadow">
+                    Demokrasi Warga
+                  </span>
+                  <span id="electionStatusPill" class="px-3 py-1 rounded-full bg-gold-500/20 border border-gold-500/40 text-gold-300 text-[11px] font-bold uppercase tracking-wider">
+                    Memuat Status...
+                  </span>
+                </div>
+
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold leading-tight mb-3">
+                  PEMILIHAN KETUA RUKUN TETANGGA
+                  <span class="block text-gold-gradient mt-1">KAVLING PLATINUM</span>
+                </h2>
+
+                <p class="text-platinum-200 italic font-serif text-lg mb-2">“Bersama Membangun Lingkungan yang Lebih Baik”</p>
+                <p class="text-sm text-platinum-300 mb-6">Suara Anda Untuk Masa Depan Lingkungan Kita</p>
+
+                <div class="flex flex-wrap gap-x-6 gap-y-2.5 text-sm text-platinum-100 bg-white/5 border border-white/10 rounded-2xl p-4">
+                  <span class="flex items-center gap-2">
+                    <i data-lucide="calendar-check" class="w-4 h-4 text-gold-400"></i>
+                    Tanggal: <strong>19 Desember 2026</strong>
+                  </span>
+                  <span class="flex items-center gap-2">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-gold-400"></i>
+                    Tempat: <strong>Lapangan Fasum Kavling Platinum</strong>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Live Countdown Timer -->
+              <div class="lg:col-span-5">
+                <div class="glass-card-dark rounded-2xl p-6 text-center border border-gold-500/25">
+                  <div id="countdownLabel" class="text-xs font-bold uppercase tracking-[0.2em] text-gold-400 mb-4">
+                    Hitung Mundur Pemungutan Suara
+                  </div>
+                  <div class="grid grid-cols-4 gap-2.5" id="countdownGrid">
+                    <div class="bg-navy-950/85 border border-white/10 rounded-xl py-3 px-1">
+                      <div id="cd-days" class="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">00</div>
+                      <div class="text-[10px] uppercase tracking-wider text-platinum-400 mt-1">Hari</div>
+                    </div>
+                    <div class="bg-navy-950/85 border border-white/10 rounded-xl py-3 px-1">
+                      <div id="cd-hours" class="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">00</div>
+                      <div class="text-[10px] uppercase tracking-wider text-platinum-400 mt-1">Jam</div>
+                    </div>
+                    <div class="bg-navy-950/85 border border-white/10 rounded-xl py-3 px-1">
+                      <div id="cd-minutes" class="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">00</div>
+                      <div class="text-[10px] uppercase tracking-wider text-platinum-400 mt-1">Menit</div>
+                    </div>
+                    <div class="bg-navy-950/85 border border-gold-500/40 rounded-xl py-3 px-1">
+                      <div id="cd-seconds" class="text-2xl sm:text-3xl font-extrabold text-gold-400 tabular-nums">00</div>
+                      <div class="text-[10px] uppercase tracking-wider text-platinum-400 mt-1">Detik</div>
+                    </div>
+                  </div>
+                  <div class="mt-4 pt-3 border-t border-white/10 text-[11px] font-semibold tracking-wider uppercase text-platinum-300">
+                    Jujur • Adil • Transparan • Demokratis
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional Uploaded Poster Banner -->
+          <div id="officialPosterWrapper" class="hidden border-t border-white/10 bg-navy-950 p-4 sm:p-6">
+            <img id="officialPosterImg" src="" alt="Poster Resmi Pemilihan Ketua RT Kavling Platinum" class="w-full max-w-4xl mx-auto rounded-2xl border border-gold-500/30 shadow-xl" />
+          </div>
+        </div>
+
+        <!-- 3 Official Candidates Cards -->
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900">3 Kandidat Resmi Ketua RT</h3>
+              <p class="text-sm text-platinum-500 mt-1">Klik tombol profil pada setiap kartu untuk melihat Visi &amp; Misi resmi calon.</p>
+            </div>
+            <button type="button" onclick="openAdminModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-platinum-300 text-navy-800 hover:border-gold-500 hover:text-gold-700 text-xs font-bold transition-colors self-start sm:self-auto">
+              <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+              Panel Panitia
+            </button>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-6" id="candidatesGrid">
+            <!-- Dynamically rendered -->
+          </div>
+        </div>
+
+        <!-- E-Voting Bilik Suara Digital -->
+        <div id="bilik-voting" class="rounded-3xl bg-platinum-50 border border-platinum-200 p-6 sm:p-9 shadow-sm">
+          <div class="grid lg:grid-cols-12 gap-8 items-start">
+
+            <!-- Left: Voting Security Info & Form -->
+            <div class="lg:col-span-7">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div>
+                  <h3 class="font-serif text-2xl font-bold text-navy-900">Bilik Suara Digital (E-Voting)</h3>
+                  <p class="text-xs sm:text-sm text-platinum-500 mt-0.5">Setiap perangkat &amp; blok rumah hanya dapat memberikan <strong>1 suara sah</strong>.</p>
+                </div>
+                <!-- Device Lock Status Indicator -->
+                <div id="deviceStatusBadge" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <i data-lucide="shield-check" class="w-4 h-4"></i>
+                  <span>Memeriksa Perangkat...</span>
+                </div>
+              </div>
+
+              <!-- Already Voted / Receipt State -->
+              <div id="alreadyVotedPanel" class="hidden rounded-2xl bg-white border-2 border-gold-500/50 p-6 sm:p-7 shadow-sm">
+                <div class="flex items-start gap-4 mb-5">
+                  <div class="w-12 h-12 rounded-2xl bg-gold-500/15 text-gold-700 flex items-center justify-center shrink-0">
+                    <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-serif text-xl font-bold text-navy-900">Anda Sudah Menggunakan Hak Pilih</h4>
+                    <p class="text-xs sm:text-sm text-platinum-500 mt-1">
+                      Perangkat ini telah terkunci secara otomatis untuk menjaga asas <strong>1 Device = 1 Suara</strong> dan tidak dapat memilih ganda.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Digital Receipt (Secret Ballot: NO candidate name shown) -->
+                <div class="rounded-xl bg-navy-950 text-white p-5 space-y-2.5 text-sm border border-gold-500/30">
+                  <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+                    <span class="text-platinum-300 text-xs uppercase tracking-wider font-bold">Bukti Partisipasi Digital</span>
+                    <span id="receiptCode" class="font-mono font-bold text-gold-400">KP-2026-XXXX</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-platinum-400 text-xs">Nama Pemilih</span>
+                    <span id="receiptName" class="font-semibold text-white text-xs sm:text-sm">-</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-platinum-400 text-xs">No. Blok / Rumah</span>
+                    <span id="receiptHouse" class="font-semibold text-white text-xs sm:text-sm">-</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-platinum-400 text-xs">Waktu Voting</span>
+                    <span id="receiptTime" class="font-semibold text-white text-xs sm:text-sm">-</span>
+                  </div>
+                  <div class="pt-2 border-t border-white/10 text-[11px] text-platinum-400 flex items-center gap-1.5">
+                    <i data-lucide="lock" class="w-3.5 h-3.5 text-gold-400"></i>
+                    <span>Pilihan Anda dirahasiakan (Asas Rahasia / Luber Jurdil) dan tidak ditampilkan pada struk ini.</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Voting Closed / Not Yet Open Message -->
+              <div id="votingUnavailablePanel" class="hidden rounded-2xl bg-white border border-platinum-200 p-6 text-center">
+                <div class="w-12 h-12 rounded-2xl bg-navy-900/10 text-navy-900 flex items-center justify-center mx-auto mb-3">
+                  <i data-lucide="clock" class="w-6 h-6"></i>
+                </div>
+                <h4 id="votingUnavailableTitle" class="font-serif text-xl font-bold text-navy-900 mb-1">Pemungutan Suara Belum Dibuka</h4>
+                <p id="votingUnavailableDesc" class="text-sm text-platinum-500 max-w-md mx-auto">
+                  Silakan menunggu hingga Panitia membuka E-Voting pada hari pelaksanaan.
+                </p>
+              </div>
+
+              <!-- Active Voting Form -->
+              <form id="votingForm" class="space-y-5 bg-white rounded-2xl p-5 sm:p-6 border border-platinum-200 shadow-sm">
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="voterName" class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-1.5">Nama Lengkap Pemilih</label>
+                    <input type="text" id="voterName" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3 rounded-xl bg-platinum-50 border border-platinum-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" />
+                  </div>
+                  <div>
+                    <label for="voterHouse" class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-1.5">No. Blok / Kavling / Rumah</label>
+                    <input type="text" id="voterHouse" required placeholder="Contoh: A-12 atau B05" class="w-full px-4 py-3 rounded-xl bg-platinum-50 border border-platinum-300 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-gold-500" />
+                  </div>
+                </div>
+
+                <!-- Optional Token Field (shown when Token mode active) -->
+                <div id="tokenInputWrapper" class="hidden">
+                  <label for="voterToken" class="block text-xs font-bold uppercase tracking-wider text-merah-600 mb-1.5">Kode Token Warga (Wajib)</label>
+                  <input type="text" id="voterToken" placeholder="Masukkan token unik dari Panitia" class="w-full px-4 py-3 rounded-xl bg-merah-600/5 border border-merah-600/30 text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-merah-600" />
+                </div>
+
+                <!-- Candidate Selection Radio -->
+                <div>
+                  <span class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-2">Pilih Kandidat Ketua RT</span>
+                  <div class="space-y-2.5" id="votingRadioOptions">
+                    <!-- Rendered by JS -->
+                  </div>
+                </div>
+
+                <button type="submit" id="submitVoteBtn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-navy-900 to-navy-800 hover:from-navy-800 hover:to-navy-700 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 transition-all">
+                  <i data-lucide="lock" class="w-4 h-4 text-gold-400"></i>
+                  <span>Konfirmasi &amp; Kirim Suara Rahasia</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- Right: Anti-Double Voting Transparency Box -->
+            <div class="lg:col-span-5 space-y-4">
+              <div class="rounded-2xl bg-navy-950 text-white p-6 border border-gold-500/25">
+                <div class="flex items-center gap-2.5 mb-4">
+                  <i data-lucide="shield-alert" class="w-5 h-5 text-gold-400"></i>
+                  <h4 class="font-bold text-sm uppercase tracking-wider">Keamanan Anti-Double Voting</h4>
+                </div>
+                <ul class="space-y-3 text-xs sm:text-sm text-platinum-300">
+                  <li class="flex items-start gap-2.5">
+                    <i data-lucide="smartphone" class="w-4 h-4 text-gold-400 shrink-0 mt-0.5"></i>
+                    <span><strong>Kunci 1 Perangkat:</strong> Sidik jari perangkat &amp; UUID disimpan redundan di <em>localStorage</em>, <em>IndexedDB</em>, cookie, serta terkunci di database cloud.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <i data-lucide="home" class="w-4 h-4 text-gold-400 shrink-0 mt-0.5"></i>
+                    <span><strong>Validasi No. Rumah:</strong> Sistem menormalisasi nomor blok (mis. <code>A-12</code> = <code>A12</code>) untuk mencegah duplikasi lintas browser / mode Incognito.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <i data-lucide="eye-off" class="w-4 h-4 text-gold-400 shrink-0 mt-0.5"></i>
+                    <span><strong>Asas Rahasia (Anonim):</strong> Data daftar hadir warga dipisahkan sepenuhnya dari hitungan suara sehingga pilihan Anda tidak dapat dilacak siapa pun.</span>
+                  </li>
+                </ul>
+                <div class="mt-5 pt-4 border-t border-white/10 text-[11px] text-platinum-400 flex items-center justify-between">
+                  <span>Mode Verifikasi Aktif:</span>
+                  <span id="activeVerificationModeLabel" class="font-bold text-gold-300">1 Device + No. Rumah</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== HASIL REAL-TIME & FINAL PEMILIHAN ==================== -->
+    <section id="hasil-final" class="py-16 lg:py-24 bg-platinum-50 border-t border-platinum-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 no-print">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-700 text-xs font-bold uppercase tracking-widest mb-3">
+              Transparansi Suara
+            </div>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900">Hasil Real-Time &amp; Final Pemilihan</h2>
+            <p class="text-sm text-platinum-500 mt-1">Rekapitulasi suara terhubung langsung ke database cloud secara akurat (dimulai dari 0 suara).</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="toggleChartType('bar')" id="btnChartBar" class="px-4 py-2 rounded-xl text-xs font-bold bg-navy-900 text-white transition-colors">Grafik Batang</button>
+            <button type="button" onclick="toggleChartType('doughnut')" id="btnChartDoughnut" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-platinum-300 text-navy-800 hover:bg-platinum-100 transition-colors">Grafik Donat</button>
+            <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-gold-500 text-navy-950 hover:brightness-105 transition-all">
+              <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+              Cetak Berita Acara
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-5 gap-4 no-print">
+          <div class="bg-white rounded-2xl p-5 border border-platinum-200 shadow-sm">
+            <div class="text-xs font-semibold text-platinum-500 mb-1">Total Suara Masuk</div>
+            <div id="kpiTotalVotes" class="text-3xl font-extrabold text-navy-900 tabular-nums">0</div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-platinum-200 shadow-sm">
+            <div class="text-xs font-semibold text-platinum-500 mb-1">Jumlah DPT (KK/Unit)</div>
+            <div id="kpiDpt" class="text-3xl font-extrabold text-navy-900 tabular-nums">100</div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-platinum-200 shadow-sm">
+            <div class="text-xs font-semibold text-platinum-500 mb-1">Tingkat Partisipasi</div>
+            <div id="kpiParticipation" class="text-3xl font-extrabold text-gold-600 tabular-nums">0%</div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-platinum-200 shadow-sm">
+            <div class="text-xs font-semibold text-platinum-500 mb-1">Belum Memilih</div>
+            <div id="kpiRemaining" class="text-3xl font-extrabold text-navy-800 tabular-nums">100</div>
+          </div>
+          <div class="col-span-2 lg:col-span-1 bg-navy-900 text-white rounded-2xl p-5 border border-gold-500/35 shadow-sm">
+            <div class="text-xs font-semibold text-platinum-300 mb-1">Status Pemilihan</div>
+            <div id="kpiStatus" class="text-lg font-extrabold text-gold-400">Persiapan</div>
+          </div>
+        </div>
+
+        <!-- Progress Bars + Chart.js -->
+        <div class="grid lg:grid-cols-12 gap-6 no-print">
+          <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-7 border border-platinum-200 shadow-sm">
+            <h3 class="font-bold text-navy-900 text-lg mb-5">Perolehan Suara Sementara</h3>
+            <div class="space-y-6" id="liveProgressBars">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+          <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-7 border border-platinum-200 shadow-sm flex flex-col">
+            <h3 class="font-bold text-navy-900 text-lg mb-4">Visualisasi Grafik</h3>
+            <div class="relative flex-1 min-h-[260px] flex items-center justify-center">
+              <canvas id="resultsChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Final Official Announcement & Winner Card -->
+        <div id="finalAnnouncementCard" class="relative overflow-hidden rounded-3xl bg-navy-950 text-white border-2 border-gold-500/60 p-7 sm:p-10 text-center shadow-luxury no-print">
+          <div id="confettiContainer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+          <div class="relative z-10 max-w-2xl mx-auto">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/20 border border-gold-500/40 text-gold-300 text-xs font-extrabold uppercase tracking-widest mb-4">
+              <i data-lucide="award" class="w-4 h-4"></i>
+              <span id="finalBadgeText">Pengumuman Resmi</span>
+            </div>
+            <h3 id="finalWinnerTitle" class="font-serif text-3xl sm:text-4xl font-bold mb-2">Menunggu Pemungutan Suara</h3>
+            <p id="finalWinnerSubtitle" class="text-sm sm:text-base text-platinum-300">
+              Belum ada suara masuk. Hasil resmi Ketua RT Terpilih akan diumumkan setelah pemilihan selesai dan disahkan Panitia.
+            </p>
+          </div>
+        </div>
+
+        <!-- Printable Berita Acara Digital & Attendance Table -->
+        <div id="printableBeritaAcara" class="bg-white rounded-3xl border border-platinum-200 p-6 sm:p-9 shadow-sm">
+          <div class="border-b-2 border-navy-900 pb-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-widest text-merah-600">Dokumen Resmi Komunitas</div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900">BERITA ACARA &amp; REKAPITULASI HASIL</h3>
+              <p class="text-sm text-platinum-500">Pemilihan Ketua Rukun Tetangga — Perumahan Kavling Platinum</p>
+            </div>
+            <div class="text-xs text-navy-800 sm:text-right space-y-0.5">
+              <div><strong>Tanggal:</strong> 19 Desember 2026</div>
+              <div><strong>Lokasi:</strong> Lapangan Fasum Kavling Platinum</div>
+              <div><strong>Status:</strong> <span id="baStatus">Persiapan</span></div>
+            </div>
+          </div>
+
+          <!-- Official Ranking Table -->
+          <div class="overflow-x-auto mb-8">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead>
+                <tr class="bg-navy-900 text-white">
+                  <th class="px-4 py-3 rounded-tl-xl">Peringkat</th>
+                  <th class="px-4 py-3">No. Urut</th>
+                  <th class="px-4 py-3">Nama Kandidat</th>
+                  <th class="px-4 py-3 text-right">Perolehan Suara</th>
+                  <th class="px-4 py-3 text-right rounded-tr-xl">Persentase</th>
+                </tr>
+              </thead>
+              <tbody id="baRankingBody" class="divide-y divide-platinum-200">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Attendance Log (Anonymous choices) -->
+          <div>
+            <h4 class="font-bold text-navy-900 text-base mb-3 flex items-center gap-2">
+              <i data-lucide="clipboard-check" class="w-4 h-4 text-gold-600"></i>
+              Daftar Hadir Pemilih Digital (Pilihan Dirahasiakan)
+            </h4>
+            <div class="overflow-x-auto max-h-72 overflow-y-auto border border-platinum-200 rounded-xl">
+              <table class="w-full text-xs text-left border-collapse">
+                <thead class="bg-platinum-100 text-navy-800 sticky top-0">
+                  <tr>
+                    <th class="px-4 py-2.5">No</th>
+                    <th class="px-4 py-2.5">No. Blok / Rumah</th>
+                    <th class="px-4 py-2.5">Nama Pemilih (Tersamar)</th>
+                    <th class="px-4 py-2.5">Kode Tanda Terima</th>
+                    <th class="px-4 py-2.5">Waktu Voting</th>
+                  </tr>
+                </thead>
+                <tbody id="baAttendanceBody" class="divide-y divide-platinum-100">
+                  <tr>
+                    <td colspan="5" class="px-4 py-6 text-center text-platinum-400">Belum ada warga yang menggunakan hak pilih.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-platinum-200 text-center text-xs font-semibold uppercase tracking-widest text-platinum-500">
+            Prinsip Pemilihan: Jujur, Adil, Transparan dan Demokratis
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== AGENDA & GALERI RINGKAS ==================== -->
+    <section id="agenda-warga" class="py-16 bg-white border-t border-platinum-200/80 no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy-900/5 text-navy-800 text-xs font-bold uppercase tracking-widest mb-2">Agenda Warga</div>
+          <h2 class="font-serif text-3xl font-bold text-navy-900">Kegiatan Mendatang</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-5">
+          <div class="p-6 rounded-2xl bg-platinum-50 border border-merah-600/25">
+            <span class="px-2.5 py-1 rounded-full bg-merah-600 text-white text-[10px] font-bold uppercase">Utama</span>
+            <h3 class="font-bold text-navy-900 text-lg mt-3 mb-1">Pemilihan Ketua RT Baru</h3>
+            <p class="text-xs text-platinum-500 mb-3">19 Desember 2026 • Lapangan Fasum Kavling Platinum</p>
+            <p class="text-sm text-platinum-600">Pemungutan suara &amp; rekapitulasi resmi bersama seluruh warga.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-platinum-50 border border-platinum-200">
+            <span class="px-2.5 py-1 rounded-full bg-navy-900 text-gold-400 text-[10px] font-bold uppercase">Lingkungan</span>
+            <h3 class="font-bold text-navy-900 text-lg mt-3 mb-1">Kerja Bakti Akhir Tahun</h3>
+            <p class="text-xs text-platinum-500 mb-3">20 Desember 2026 • 07:00 WIB</p>
+            <p class="text-sm text-platinum-600">Pembersihan saluran drainase dan perapian taman utama kawasan.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-platinum-50 border border-platinum-200">
+            <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold uppercase">Sosial</span>
+            <h3 class="font-bold text-navy-900 text-lg mt-3 mb-1">Tasyakuran &amp; Serah Terima</h3>
+            <p class="text-xs text-platinum-500 mb-3">Awal Januari 2027 • Lapangan Fasum</p>
+            <p class="text-sm text-platinum-600">Pengukuhan pengurus RT baru dan ramah tamah warga.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeri-komunitas" class="py-16 bg-platinum-50 border-t border-platinum-200/80 no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 text-gold-700 text-xs font-bold uppercase tracking-widest mb-2">Dokumentasi</div>
+          <h2 class="font-serif text-3xl font-bold text-navy-900">Galeri Komunitas</h2>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4" id="galleryGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER & KONTAK ==================== -->
+  <footer id="kontak" class="bg-navy-950 text-platinum-300 border-t border-white/10 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid md:grid-cols-12 gap-8 pb-10 border-b border-white/10">
+        <div class="md:col-span-5">
+          <div class="font-extrabold tracking-widest text-white text-base mb-2">KAVLING <span class="text-gold-400">PLATINUM</span></div>
+          <p class="text-sm text-platinum-400 max-w-sm leading-relaxed">
+            “Bersama Membangun Lingkungan yang Lebih Baik” — Portal resmi informasi warga dan E-Voting Pemilihan Ketua RT Kavling Platinum.
+          </p>
+        </div>
+        <div class="md:col-span-4 text-sm space-y-1.5">
+          <div class="text-xs font-bold uppercase tracking-widest text-white mb-2">Sekretariat &amp; TPS Resmi</div>
+          <div>Lapangan Fasum Kavling Platinum</div>
+          <div class="text-platinum-400">Pemungutan Suara: 19 Desember 2026</div>
+        </div>
+        <div class="md:col-span-3 flex flex-col items-start md:items-end justify-between gap-3">
+          <button type="button" onclick="openAdminModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-gold-500 hover:text-navy-950 border border-white/15 text-xs font-bold text-white transition-all">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            Panel Panitia (Admin)
+          </button>
+          <span class="text-[11px] text-platinum-400">Jujur, Adil, Transparan dan Demokratis</span>
+        </div>
+      </div>
+      <div class="pt-6 text-xs text-platinum-400 flex flex-col sm:flex-row justify-between gap-2">
+        <span>© 2026 Panitia Pemilihan Ketua RT Perumahan Kavling Platinum.</span>
+        <span id="footerModeInfo">Memuat koneksi...</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL: PROFIL & VISI MISI CALON ==================== -->
+  <div id="candidateModal" class="hidden fixed inset-0 z-[70] flex items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm no-print">
+    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-platinum-200 overflow-hidden">
+      <div class="bg-navy-900 text-white p-6 flex items-center justify-between">
+        <div class="flex items-center gap-3.5">
+          <div id="modalCandNum" class="w-12 h-12 rounded-xl bg-merah-600 text-white font-extrabold text-xl flex items-center justify-center">1</div>
+          <div>
+            <div class="text-[10px] uppercase tracking-widest text-gold-300 font-bold">Profil Kandidat Resmi</div>
+            <h4 id="modalCandName" class="font-serif text-xl font-bold leading-tight">Nama</h4>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal('candidateModal')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-6 space-y-4 max-h-[65vh] overflow-y-auto">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-gold-700 mb-1">Visi</div>
+          <p id="modalCandVisi" class="text-sm text-platinum-600 leading-relaxed whitespace-pre-line"></p>
+        </div>
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-gold-700 mb-1">Misi &amp; Program Kerja</div>
+          <p id="modalCandMisi" class="text-sm text-platinum-600 leading-relaxed whitespace-pre-line"></p>
+        </div>
+      </div>
+      <div class="px-6 py-4 bg-platinum-50 border-t border-platinum-200 flex justify-end">
+        <button type="button" onclick="closeModal('candidateModal')" class="px-5 py-2.5 rounded-xl bg-navy-900 text-white text-sm font-bold">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PANEL PANITIA (ADMIN) ==================== -->
+  <div id="adminModal" class="hidden fixed inset-0 z-[75] flex items-center justify-center p-4 bg-navy-950/80 backdrop-blur-sm no-print">
+    <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-platinum-200 overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="bg-navy-900 text-white p-5 sm:p-6 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h4 class="font-serif text-xl font-bold">Panel Panitia Pemilihan RT</h4>
+            <p class="text-xs text-platinum-300">Kelola status, DPT, foto calon, visi-misi, token &amp; reset data.</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal('adminModal')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <!-- PIN Gate -->
+      <div id="adminPinGate" class="p-8 text-center space-y-4">
+        <div class="w-14 h-14 rounded-2xl bg-platinum-100 text-navy-900 flex items-center justify-center mx-auto">
+          <i data-lucide="key-round" class="w-7 h-7"></i>
+        </div>
+        <h5 class="font-bold text-navy-900 text-lg">Masukkan PIN Panitia</h5>
+        <p class="text-xs text-platinum-500">PIN default: <code class="font-bold text-navy-900 bg-platinum-100 px-1.5 py-0.5 rounded">2026</code> (dapat diubah setelah masuk).</p>
+        <form id="adminPinForm" class="max-w-xs mx-auto space-y-3">
+          <input type="password" id="adminPinInput" required placeholder="••••" class="w-full text-center text-xl tracking-[0.4em] px-4 py-3 rounded-xl border border-platinum-300 focus:outline-none focus:ring-2 focus:ring-gold-500" />
+          <button type="submit" class="w-full py-3 rounded-xl bg-navy-900 text-white font-bold text-sm hover:bg-navy-800">Masuk Panel Panitia</button>
+        </form>
+      </div>
+
+      <!-- Admin Content -->
+      <div id="adminPanelContent" class="hidden p-5 sm:p-6 overflow-y-auto space-y-6 text-sm">
+        <!-- 1. Status & DPT -->
+        <div class="p-4 rounded-2xl bg-platinum-50 border border-platinum-200 space-y-4">
+          <div class="font-bold text-navy-900">1. Status Pemilihan &amp; Pengaturan DPT</div>
+          <div class="grid sm:grid-cols-3 gap-2">
+            <button type="button" onclick="adminSetStatus('prep')" class="py-2.5 px-3 rounded-xl border border-platinum-300 bg-white hover:border-navy-900 font-bold text-xs">Persiapan (Tutup)</button>
+            <button type="button" onclick="adminSetStatus('open')" class="py-2.5 px-3 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 font-bold text-xs">Buka E-Voting</button>
+            <button type="button" onclick="adminSetStatus('final')" class="py-2.5 px-3 rounded-xl bg-gold-500 text-navy-950 hover:brightness-105 font-bold text-xs">Final &amp; Umumkan</button>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3 pt-2">
+            <div>
+              <label class="block text-xs font-semibold text-platinum-500 mb-1">Jumlah DPT (Target KK/Unit)</label>
+              <div class="flex gap-2">
+                <input type="number" id="adminDptInput" min="1" class="w-full px-3 py-2 rounded-xl border border-platinum-300 bg-white text-sm" />
+                <button type="button" onclick="adminSaveDpt()" class="px-4 py-2 rounded-xl bg-navy-900 text-white text-xs font-bold">Simpan</button>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-platinum-500 mb-1">Mode Verifikasi Pemilih</label>
+              <select id="adminVerifyMode" onchange="adminSaveVerifyMode()" class="w-full px-3 py-2 rounded-xl border border-platinum-300 bg-white text-sm">
+                <option value="device_house">1 Device + No. Rumah</option>
+                <option value="device_token">1 Device + Token Panitia</option>
+                <option value="device_only">Kunci 1 Device Saja</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Token Generator -->
+        <div class="p-4 rounded-2xl bg-platinum-50 border border-platinum-200 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-navy-900">2. Generator Token Unik Warga</span>
+            <button type="button" onclick="adminGenerateTokens()" class="px-3 py-1.5 rounded-lg bg-navy-900 text-gold-400 text-xs font-bold">+ Buat 10 Token</button>
+          </div>
+          <p class="text-xs text-platinum-500">Total token tersimpan: <strong id="adminTokenCount">0</strong>. Bagikan ke grup WA jika memakai mode Token.</p>
+          <div class="flex gap-2">
+            <button type="button" onclick="copyTokensToClipboard()" class="px-3 py-1.5 rounded-lg border border-platinum-300 bg-white text-xs font-semibold hover:bg-platinum-100">Salin Semua Token</button>
+          </div>
+        </div>
+
+        <!-- 3. Upload Foto Calon, Poster & Edit Visi Misi -->
+        <div class="p-4 rounded-2xl bg-platinum-50 border border-platinum-200 space-y-4">
+          <div class="font-bold text-navy-900">3. Upload Foto Calon, Poster &amp; Visi-Misi</div>
+          <div>
+            <label class="block text-xs font-semibold text-platinum-500 mb-1">Poster Resmi Pemilihan (Banner Utama)</label>
+            <input type="file" accept="image/*" onchange="handleImageUpload(event, 'poster')" class="text-xs w-full" />
+          </div>
+          <div id="adminCandidatesEditor" class="space-y-4 pt-2"></div>
+        </div>
+
+        <!-- 4. Ekspor, Ubah PIN & Reset -->
+        <div class="p-4 rounded-2xl bg-platinum-50 border border-platinum-200 space-y-3">
+          <div class="font-bold text-navy-900">4. Ekspor Rekap, PIN &amp; Reset Data</div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="exportCsvRekap()" class="px-4 py-2 rounded-xl bg-navy-900 text-white text-xs font-bold">Ekspor CSV Rekap &amp; Kehadiran</button>
+            <button type="button" onclick="openResetConfirmModal()" class="px-4 py-2 rounded-xl bg-merah-600 text-white text-xs font-bold hover:bg-merah-700">Reset Polling ke 0</button>
+          </div>
+          <div class="pt-3 border-t border-platinum-200 flex gap-2 items-center">
+            <input type="password" id="adminNewPinInput" placeholder="PIN Baru" class="px-3 py-2 rounded-xl border border-platinum-300 bg-white text-xs w-36" />
+            <button type="button" onclick="adminChangePin()" class="px-3 py-2 rounded-xl border border-navy-900 text-navy-900 text-xs font-bold hover:bg-navy-900 hover:text-white">Ubah PIN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: KONFIRMASI RESET ==================== -->
+  <div id="resetModal" class="hidden fixed inset-0 z-[80] flex items-center justify-center p-4 bg-navy-950/85 backdrop-blur-sm no-print">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-merah-600/30 space-y-4">
+      <h4 class="font-serif text-xl font-bold text-merah-600">Konfirmasi Reset Polling ke 0</h4>
+      <p class="text-sm text-platinum-600">
+        Tindakan ini akan menghapus seluruh suara masuk, daftar hadir, dan kunci perangkat/blok untuk membersihkan data uji coba sebelum hari-H. Ketik <strong class="text-navy-900">RESET</strong> untuk melanjutkan.
+      </p>
+      <input type="text" id="resetConfirmText" placeholder="Ketik RESET" class="w-full px-4 py-2.5 rounded-xl border border-platinum-300 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-merah-600" />
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeModal('resetModal')" class="px-4 py-2 rounded-xl border border-platinum-300 text-sm font-semibold">Batal</button>
+        <button type="button" onclick="executeResetPolling()" class="px-4 py-2 rounded-xl bg-merah-600 text-white text-sm font-bold hover:bg-merah-700">Ya, Reset Semua ke 0</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LIGHTBOX ==================== -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-[85] flex items-center justify-center p-4 bg-navy-950/90 backdrop-blur-md no-print">
+    <button type="button" onclick="closeModal('lightboxModal')" class="absolute top-5 right-5 p-3 rounded-full bg-white/10 text-white"><i data-lucide="x" class="w-6 h-6"></i></button>
+    <div class="max-w-4xl w-full text-center">
+      <img id="lightboxImg" src="" alt="" class="w-full max-h-[75vh] object-contain rounded-2xl mx-auto" />
+      <p id="lightboxCaption" class="text-white font-semibold mt-3"></p>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[95] transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none no-print">
+    <div class="bg-navy-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-gold-500/40 flex items-center gap-3 max-w-sm">
+      <i data-lucide="info" class="w-4 h-4 text-gold-400 shrink-0"></i>
+      <div id="toastMsg" class="text-sm font-medium">Notifikasi</div>
+    </div>
+  </div>
+
+  <!-- ==================== FIREBASE + APPLICATION LOGIC ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc,
+      collection, onSnapshot, getDocs, runTransaction, increment
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Official Default State (Strictly 0 votes, NO dummy data)
+    const DEFAULT_CANDIDATES = [
+      {
+        id: '1', num: '1', name: 'Nauval Agni Irvantoro S.I.Kom.',
+        visi: 'Silakan isi visi resmi Calon 1 melalui Panel Panitia.',
+        misi: 'Silakan isi misi & program kerja resmi Calon 1 melalui Panel Panitia.',
+        photo: ''
+      },
+      {
+        id: '2', num: '2', name: 'Lusfian Bagus Wijaya',
+        visi: 'Silakan isi visi resmi Calon 2 melalui Panel Panitia.',
+        misi: 'Silakan isi misi & program kerja resmi Calon 2 melalui Panel Panitia.',
+        photo: ''
+      },
+      {
+        id: '3', num: '3', name: 'Eko Prasetiyo Utomo',
+        visi: 'Silakan isi visi resmi Calon 3 melalui Panel Panitia.',
+        misi: 'Silakan isi misi & program kerja resmi Calon 3 melalui Panel Panitia.',
+        photo: ''
+      }
+    ];
+
+    const DEFAULT_STATE = {
+      status: 'prep', // 'prep' | 'open' | 'final'
+      dpt: 100,
+      verifyMode: 'device_house', // 'device_house' | 'device_token' | 'device_only'
+      adminPin: '2026',
+      poster: '',
+      votes: { '1': 0, '2': 0, '3': 0 },
+      candidates: DEFAULT_CANDIDATES,
+      tokens: [],
+      attendance: [] // [{ house, nameMasked, receipt, time }]
+    };
+
+    const GALLERY_ITEMS = [
+      { title: 'Kawasan Hunian Kavling Platinum', img: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80' },
+      { title: 'Lingkungan Hijau & Asri', img: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=80' },
+      { title: 'Semangat Gotong Royong', img: 'https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=900&q=80' },
+      { title: 'Kebersamaan Warga', img: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=80' }
+    ];
+
+    // App Runtime State
+    let appState = structuredClone(DEFAULT_STATE);
+    let isFirebaseReady = false;
+    let db = null;
+    let auth = null;
+    let appId = typeof __app_id !== 'undefined' ? __app_id : 'kavling-platinum-rt';
+    let currentChartType = 'bar';
+    let resultsChart = null;
+    let localDeviceHash = '';
+    let localReceipt = null;
+    const LOCAL_KEY = 'kp_rt_2026_local_state';
+    const DEVICE_KEY = 'kp_rt_2026_device_id';
+    const RECEIPT_KEY = 'kp_rt_2026_receipt';
+
+    // ==================== DEVICE FINGERPRINT & REDUNDANT LOCK ====================
+    async function computeDeviceId() {
+      let uuid = localStorage.getItem(DEVICE_KEY);
+      if (!uuid) {
+        const cookieMatch = document.cookie.match(/(?:^|; )kp_dev=([^;]+)/);
+        if (cookieMatch) uuid = decodeURIComponent(cookieMatch[1]);
+      }
+      if (!uuid) {
+        uuid = await readIdb(DEVICE_KEY);
+      }
+      if (!uuid) {
+        uuid = (crypto.randomUUID ? crypto.randomUUID() : 'dev-' + Math.random().toString(36).slice(2) + Date.now());
+      }
+      // Save redundantly
+      try { localStorage.setItem(DEVICE_KEY, uuid); } catch {}
+      try { document.cookie = `kp_dev=${encodeURIComponent(uuid)}; max-age=31536000; path=/; SameSite=Lax`; } catch {}
+      writeIdb(DEVICE_KEY, uuid);
+
+      const fp = [uuid, navigator.userAgent, screen.width, screen.height, Intl.DateTimeFormat().resolvedOptions().timeZone, navigator.platform].join('|');
+      const enc = new TextEncoder().encode(fp);
+      const buf = await crypto.subtle.digest('SHA-256', enc);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 32);
+    }
+
+    function openIdb() {
+      return new Promise((resolve) => {
+        try {
+          const req = indexedDB.open('kp_rt_db', 1);
+          req.onupgradeneeded = () => req.result.createObjectStore('kv');
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch { resolve(null); }
+      });
+    }
+    async function writeIdb(key, val) {
+      const idb = await openIdb();
+      if (!idb) return;
+      try {
+        const tx = idb.transaction('kv', 'readwrite');
+        tx.objectStore('kv').put(val, key);
+      } catch {}
+    }
+    async function readIdb(key) {
+      const idb = await openIdb();
+      if (!idb) return null;
+      return new Promise((resolve) => {
+        try {
+          const tx = idb.transaction('kv', 'readonly');
+          const req = tx.objectStore('kv').get(key);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        } catch { resolve(null); }
+      });
+    }
+
+    function normalizeHouse(val) {
+      return String(val || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    }
+
+    function maskName(name) {
+      const parts = String(name || '').trim().split(/\s+/);
+      return parts.map(p => p.length <= 2 ? p[0] + '*' : p.slice(0, 2) + '*'.repeat(Math.min(4, p.length - 2))).join(' ');
+    }
+
+    // ==================== FIREBASE INITIALIZATION ====================
+    async function initBackend() {
+      localDeviceHash = await computeDeviceId();
+      try {
+        const savedReceipt = localStorage.getItem(RECEIPT_KEY);
+        if (savedReceipt) localReceipt = JSON.parse(savedReceipt);
+      } catch {}
+
+      const hasConfig = typeof __firebase_config !== 'undefined' && __firebase_config;
+      if (hasConfig) {
+        try {
+          const firebaseConfig = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+          const app = initializeApp(firebaseConfig);
+          auth = getAuth(app);
+          db = getFirestore(app);
+
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+
+          if (!auth.currentUser) throw new Error('Autentikasi gagal');
+
+          isFirebaseReady = true;
+          setCloudBadge('online', 'Tersinkron Firebase Real-Time');
+          document.getElementById('footerModeInfo').textContent = 'Terhubung ke Cloud Real-Time (Firebase Firestore)';
+
+          await ensureInitialDocs();
+          subscribeRealtime();
+          await checkDeviceLockCloud();
+          return;
+        } catch (err) {
+          console.warn('Firebase fallback to local:', err);
+        }
+      }
+
+      // Fallback Local Preview Mode
+      isFirebaseReady = false;
+      loadLocalState();
+      setCloudBadge('local', 'Mode Lokal Pratinjau');
+      document.getElementById('footerModeInfo').textContent = 'Mode Lokal Pratinjau (Konfigurasi Cloud tidak terdeteksi)';
+      renderAll();
+    }
+
+    function configDocRef() { return doc(db, 'artifacts', appId, 'public', 'data', 'rt_election', 'config'); }
+    function tallyDocRef() { return doc(db, 'artifacts', appId, 'public', 'data', 'rt_election', 'tally'); }
+    function usedDeviceRef(hash) { return doc(db, 'artifacts', appId, 'public', 'data', 'used_devices', hash); }
+    function usedHouseRef(key) { return doc(db, 'artifacts', appId, 'public', 'data', 'used_houses', key); }
+    function registryColRef() { return collection(db, 'artifacts', appId, 'public', 'data', 'voter_registry'); }
+
+    async function ensureInitialDocs() {
+      const cfgSnap = await getDoc(configDocRef());
+      if (!cfgSnap.exists()) {
+        await setDoc(configDocRef(), {
+          status: DEFAULT_STATE.status,
+          dpt: DEFAULT_STATE.dpt,
+          verifyMode: DEFAULT_STATE.verifyMode,
+          adminPin: DEFAULT_STATE.adminPin,
+          poster: '',
+          candidates: DEFAULT_CANDIDATES,
+          tokens: []
+        });
+      }
+      const tallySnap = await getDoc(tallyDocRef());
+      if (!tallySnap.exists()) {
+        await setDoc(tallyDocRef(), { '1': 0, '2': 0, '3': 0 });
+      }
+    }
+
+    function subscribeRealtime() {
+      onSnapshot(configDocRef(), (snap) => {
+        if (snap.exists()) {
+          const d = snap.data();
+          appState.status = d.status || 'prep';
+          appState.dpt = Number(d.dpt) || 100;
+          appState.verifyMode = d.verifyMode || 'device_house';
+          appState.adminPin = d.adminPin || '2026';
+          appState.poster = d.poster || '';
+          appState.candidates = Array.isArray(d.candidates) && d.candidates.length === 3 ? d.candidates : DEFAULT_CANDIDATES;
+          appState.tokens = Array.isArray(d.tokens) ? d.tokens : [];
+          renderAll();
+        }
+      }, (err) => console.error('Config listener error:', err));
+
+      onSnapshot(tallyDocRef(), (snap) => {
+        if (snap.exists()) {
+          const t = snap.data();
+          appState.votes = {
+            '1': Number(t['1']) || 0,
+            '2': Number(t['2']) || 0,
+            '3': Number(t['3']) || 0
+          };
+          renderAll();
+        }
+      }, (err) => console.error('Tally listener error:', err));
+
+      onSnapshot(registryColRef(), (snap) => {
+        const list = [];
+        snap.forEach(d => list.push(d.data()));
+        list.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+        appState.attendance = list;
+        renderBeritaAcara();
+      }, (err) => console.error('Registry listener error:', err));
+    }
+
+    async function checkDeviceLockCloud() {
+      if (!isFirebaseReady) return;
+      try {
+        const snap = await getDoc(usedDeviceRef(localDeviceHash));
+        if (snap.exists()) {
+          const d = snap.data();
+          localReceipt = d;
+          localStorage.setItem(RECEIPT_KEY, JSON.stringify(d));
+          renderVotingBox();
+        }
+      } catch {}
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(LOCAL_KEY);
+        if (raw) {
+          appState = { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
+        }
+      } catch {}
+    }
+    function saveLocalState() {
+      try { localStorage.setItem(LOCAL_KEY, JSON.stringify(appState)); } catch {}
+    }
+
+    function setCloudBadge(mode, text) {
+      const dot = document.getElementById('cloudStatusDot');
+      const txt = document.getElementById('cloudStatusText');
+      txt.textContent = text;
+      dot.classList.remove('animate-pulse', 'bg-amber-400', 'bg-emerald-400', 'bg-rose-400');
+      if (mode === 'online') dot.classList.add('bg-emerald-400');
+      else dot.classList.add('bg-amber-400');
+    }
+
+    // ==================== RENDER FUNCTIONS ====================
+    function renderAll() {
+      // Poster
+      const posterWrap = document.getElementById('officialPosterWrapper');
+      const posterImg = document.getElementById('officialPosterImg');
+      if (appState.poster) {
+        posterImg.src = appState.poster;
+        posterWrap.classList.remove('hidden');
+      } else {
+        posterWrap.classList.add('hidden');
+      }
+
+      // Status Pills
+      const statusMap = {
+        prep: { label: 'Persiapan (Belum Dibuka)', short: 'Persiapan', cls: 'bg-amber-500/20 border-amber-400/40 text-amber-300' },
+        open: { label: 'Pemungutan Suara Berlangsung', short: 'Dibuka', cls: 'bg-emerald-500/20 border-emerald-400/40 text-emerald-300' },
+        final: { label: 'Final / Pemungutan Suara Ditutup', short: 'Final & Ditutup', cls: 'bg-gold-500/25 border-gold-400/50 text-gold-300' }
+      };
+      const st = statusMap[appState.status] || statusMap.prep;
+      const pill = document.getElementById('electionStatusPill');
+      pill.textContent = st.label;
+      pill.className = `px-3 py-1 rounded-full border text-[11px] font-bold uppercase tracking-wider ${st.cls}`;
+      document.getElementById('kpiStatus').textContent = st.short;
+      document.getElementById('baStatus').textContent = st.label;
+
+      const modeLabels = {
+        device_house: '1 Device + No. Rumah',
+        device_token: '1 Device + Token Panitia',
+        device_only: 'Kunci 1 Device Saja'
+      };
+      document.getElementById('activeVerificationModeLabel').textContent = modeLabels[appState.verifyMode] || modeLabels.device_house;
+      document.getElementById('tokenInputWrapper').classList.toggle('hidden', appState.verifyMode !== 'device_token');
+      document.getElementById('voterToken').required = appState.verifyMode === 'device_token';
+
+      document.getElementById('heroDptVal').textContent = appState.dpt;
+
+      renderCandidates();
+      renderVotingBox();
+      renderResults();
+      renderBeritaAcara();
+      renderAdminPanelFields();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderCandidates() {
+      const grid = document.getElementById('candidatesGrid');
+      grid.innerHTML = appState.candidates.map(c => {
+        const avatar = c.photo
+          ? `<img src="${c.photo}" alt="${c.name}" class="w-full h-full object-cover" />`
+          : `<div class="w-full h-full bg-gradient-to-br from-navy-800 to-navy-950 flex flex-col items-center justify-center text-gold-300">
+               <i data-lucide="user" class="w-16 h-16 opacity-80"></i>
+               <span class="text-[11px] text-platinum-300 mt-1">Foto Calon ${c.num}</span>
+             </div>`;
+        return `
+          <div class="bg-white rounded-3xl border border-platinum-200 overflow-hidden shadow-sm hover:shadow-luxury hover:-translate-y-1 transition-all flex flex-col">
+            <div class="relative aspect-[4/3] bg-navy-900 border-b-4 border-merah-600">
+              ${avatar}
+              <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-merah-600 text-white text-xs font-extrabold tracking-wider shadow-lg">
+                CALON ${c.num}
+              </div>
+            </div>
+            <div class="p-6 flex flex-col flex-1 text-center">
+              <h4 class="font-serif text-xl font-bold text-navy-900 mb-3">${c.name}</h4>
+              <p class="text-xs text-platinum-500 line-clamp-2 mb-5 flex-1">${c.visi}</p>
+              <button type="button" onclick="window.openCandidateModal('${c.id}')" class="w-full py-2.5 rounded-xl bg-platinum-100 hover:bg-navy-900 text-navy-900 hover:text-white font-bold text-xs transition-colors flex items-center justify-center gap-2">
+                <i data-lucide="file-text" class="w-4 h-4"></i>
+                Lihat Visi &amp; Misi
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const radioWrap = document.getElementById('votingRadioOptions');
+      radioWrap.innerHTML = appState.candidates.map(c => `
+        <label class="flex items-center gap-3.5 p-3.5 rounded-xl bg-platinum-50 border border-platinum-200 cursor-pointer hover:border-gold-500 transition-colors has-[:checked]:border-gold-500 has-[:checked]:bg-gold-500/10">
+          <input type="radio" name="candidateVote" value="${c.id}" required class="w-4 h-4 accent-[#D4AF37]" />
+          <span class="w-8 h-8 rounded-lg bg-merah-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0">${c.num}</span>
+          <span class="text-sm font-bold text-navy-900">${c.name}</span>
+        </label>
+      `).join('');
+    }
+
+    function renderVotingBox() {
+      const form = document.getElementById('votingForm');
+      const already = document.getElementById('alreadyVotedPanel');
+      const unavail = document.getElementById('votingUnavailablePanel');
+      const badge = document.getElementById('deviceStatusBadge');
+
+      if (localReceipt) {
+        form.classList.add('hidden');
+        unavail.classList.add('hidden');
+        already.classList.remove('hidden');
+        document.getElementById('receiptCode').textContent = localReceipt.receipt || 'KP-2026-XXXX';
+        document.getElementById('receiptName').textContent = localReceipt.nameMasked || '-';
+        document.getElementById('receiptHouse').textContent = localReceipt.house || '-';
+        document.getElementById('receiptTime').textContent = localReceipt.time || '-';
+        badge.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-merah-600/10 text-merah-600 border border-merah-600/25';
+        badge.innerHTML = '<i data-lucide="lock" class="w-4 h-4"></i><span>Perangkat Terkunci: Sudah Memilih</span>';
+        return;
+      }
+
+      already.classList.add('hidden');
+      badge.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+      badge.innerHTML = '<i data-lucide="shield-check" class="w-4 h-4"></i><span>Perangkat Belum Memilih / Siap Voting</span>';
+
+      if (appState.status !== 'open') {
+        form.classList.add('hidden');
+        unavail.classList.remove('hidden');
+        if (appState.status === 'prep') {
+          document.getElementById('votingUnavailableTitle').textContent = 'Pemungutan Suara Belum Dibuka';
+          document.getElementById('votingUnavailableDesc').textContent = 'Silakan menunggu hingga Panitia membuka E-Voting (atau Panitia dapat mengaktifkannya melalui Panel Panitia).';
+        } else {
+          document.getElementById('votingUnavailableTitle').textContent = 'Pemungutan Suara Telah Ditutup / Final';
+          document.getElementById('votingUnavailableDesc').textContent = 'Silakan lihat rekapitulasi suara dan Pengumuman Resmi Ketua RT Terpilih pada seksi Hasil & Final.';
+        }
+      } else {
+        unavail.classList.add('hidden');
+        form.classList.remove('hidden');
+      }
+    }
+
+    function renderResults() {
+      const v1 = appState.votes['1'] || 0;
+      const v2 = appState.votes['2'] || 0;
+      const v3 = appState.votes['3'] || 0;
+      const total = v1 + v2 + v3;
+      const dpt = Math.max(1, appState.dpt || 100);
+      const partPct = Math.min(100, Math.round((total / dpt) * 100));
+      const remaining = Math.max(0, dpt - total);
+
+      document.getElementById('kpiTotalVotes').textContent = total;
+      document.getElementById('kpiDpt').textContent = dpt;
+      document.getElementById('kpiParticipation').textContent = `${partPct}%`;
+      document.getElementById('kpiRemaining').textContent = remaining;
+
+      // Progress bars
+      const bars = document.getElementById('liveProgressBars');
+      bars.innerHTML = appState.candidates.map(c => {
+        const count = appState.votes[c.id] || 0;
+        const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+        return `
+          <div>
+            <div class="flex items-center justify-between text-sm mb-2">
+              <span class="font-bold text-navy-900">CALON ${c.num} — ${c.name}</span>
+              <span class="font-extrabold text-gold-700 tabular-nums">${pct}% <span class="text-xs font-normal text-platinum-500">(${count} suara)</span></span>
+            </div>
+            <div class="w-full h-4 bg-platinum-100 rounded-full overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r from-navy-900 via-navy-800 to-gold-500 transition-all duration-700" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Chart.js
+      const ctx = document.getElementById('resultsChart');
+      if (ctx && typeof Chart !== 'undefined') {
+        const labels = appState.candidates.map(c => `Calon ${c.num}`);
+        const dataVals = [v1, v2, v3];
+        if (resultsChart) resultsChart.destroy();
+        resultsChart = new Chart(ctx, {
+          type: currentChartType,
+          data: {
+            labels,
+            datasets: [{
+              label: 'Jumlah Suara',
+              data: dataVals,
+              backgroundColor: ['#0F172A', '#D4AF37', '#DC2626'],
+              borderColor: ['#0F172A', '#D4AF37', '#DC2626'],
+              borderWidth: 1,
+              borderRadius: currentChartType === 'bar' ? 10 : 0
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: currentChartType === 'doughnut', position: 'bottom' }
+            },
+            scales: currentChartType === 'bar' ? {
+              y: { beginAtZero: true, ticks: { precision: 0 } }
+            } : {}
+          }
+        });
+      }
+
+      // Final Announcement & Winner logic
+      const badge = document.getElementById('finalBadgeText');
+      const title = document.getElementById('finalWinnerTitle');
+      const sub = document.getElementById('finalWinnerSubtitle');
+      const confetti = document.getElementById('confettiContainer');
+      confetti.innerHTML = '';
+
+      if (total === 0) {
+        badge.textContent = appState.status === 'final' ? 'Final — 0 Suara' : 'Menunggu Pemungutan Suara';
+        title.textContent = 'Belum Ada Suara Masuk';
+        sub.textContent = 'Saat ini perolehan seluruh kandidat adalah 0 suara (0%). Hasil resmi akan tampil otomatis setelah warga mulai memilih.';
+      } else {
+        const ranked = appState.candidates.map(c => ({ ...c, count: appState.votes[c.id] || 0 })).sort((a, b) => b.count - a.count);
+        const top = ranked[0];
+        const ties = ranked.filter(r => r.count === top.count);
+
+        if (appState.status === 'final') {
+          if (ties.length > 1) {
+            badge.textContent = 'Hasil Resmi: Seri / Imbang';
+            title.textContent = 'Hasil Seri (Perlu Musyawarah)';
+            sub.textContent = `Terdapat perolehan tertinggi yang sama (${top.count} suara): ${ties.map(t => t.name).join(' & ')}.`;
+          } else {
+            const pct = Math.round((top.count / total) * 100);
+            badge.textContent = 'Pengumuman Resmi Ketua RT Terpilih';
+            title.textContent = `${top.name}`;
+            sub.textContent = `Terpilih sebagai Ketua RT Perumahan Kavling Platinum dengan perolehan ${top.count} suara sah (${pct}%).`;
+            // Soft confetti
+            const colors = ['#D4AF37', '#EED484', '#FFFFFF', '#DC2626'];
+            for (let i = 0; i < 28; i++) {
+              const p = document.createElement('span');
+              p.className = 'confetti-piece';
+              p.style.left = Math.random() * 100 + '%';
+              p.style.backgroundColor = colors[i % colors.length];
+              p.style.animationDelay = (Math.random() * 2.5) + 's';
+              confetti.appendChild(p);
+            }
+          }
+        } else {
+          badge.textContent = 'Pemilihan Sedang Berjalan / Sementara';
+          title.textContent = ties.length > 1 ? 'Perolehan Sementara Imbang' : `Sementara Unggul: ${top.name}`;
+          sub.textContent = `Total suara masuk saat ini: ${total} dari ${dpt} DPT (${partPct}%). Pengumuman final aktif setelah Panitia menutup pemilihan.`;
+        }
+      }
+    }
+
+    function renderBeritaAcara() {
+      const total = (appState.votes['1'] || 0) + (appState.votes['2'] || 0) + (appState.votes['3'] || 0);
+      const ranked = appState.candidates.map(c => ({ ...c, count: appState.votes[c.id] || 0 })).sort((a, b) => b.count - a.count);
+      document.getElementById('baRankingBody').innerHTML = ranked.map((r, i) => {
+        const pct = total > 0 ? Math.round((r.count / total) * 100) : 0;
+        return `
+          <tr>
+            <td class="px-4 py-3 font-bold text-navy-900">#${i + 1}</td>
+            <td class="px-4 py-3">Calon ${r.num}</td>
+            <td class="px-4 py-3 font-semibold text-navy-900">${r.name}</td>
+            <td class="px-4 py-3 text-right font-bold tabular-nums">${r.count}</td>
+            <td class="px-4 py-3 text-right font-bold text-gold-700 tabular-nums">${pct}%</td>
+          </tr>
+        `;
+      }).join('');
+
+      const att = document.getElementById('baAttendanceBody');
+      if (!appState.attendance || appState.attendance.length === 0) {
+        att.innerHTML = '<tr><td colspan="5" class="px-4 py-6 text-center text-platinum-400">Belum ada warga yang menggunakan hak pilih.</td></tr>';
+      } else {
+        att.innerHTML = appState.attendance.map((a, i) => `
+          <tr>
+            <td class="px-4 py-2.5">${i + 1}</td>
+            <td class="px-4 py-2.5 font-bold text-navy-900">${a.house || '-'}</td>
+            <td class="px-4 py-2.5">${a.nameMasked || '-'}</td>
+            <td class="px-4 py-2.5 font-mono text-gold-700">${a.receipt || '-'}</td>
+            <td class="px-4 py-2.5 text-platinum-500">${a.time || '-'}</td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    // ==================== VOTING SUBMISSION ====================
+    document.getElementById('votingForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (localReceipt) {
+        showToast('Perangkat ini sudah menggunakan hak pilih.');
+        return;
+      }
+      if (appState.status !== 'open') {
+        showToast('Pemungutan suara sedang tidak dibuka.');
+        return;
+      }
+
+      const name = document.getElementById('voterName').value.trim();
+      const houseRaw = document.getElementById('voterHouse').value.trim();
+      const houseKey = normalizeHouse(houseRaw);
+      const tokenVal = document.getElementById('voterToken').value.trim().toUpperCase();
+      const selected = document.querySelector('input[name="candidateVote"]:checked');
+
+      if (!name || !houseKey || !selected) {
+        showToast('Mohon lengkapi nama, nomor blok/rumah, dan pilihan calon.');
+        return;
+      }
+
+      if (appState.verifyMode === 'device_token' && (!tokenVal || !appState.tokens.includes(tokenVal))) {
+        showToast('Kode token warga tidak valid atau sudah tidak aktif.');
+        return;
+      }
+
+      const candId = selected.value;
+      const btn = document.getElementById('submitVoteBtn');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan Suara...';
+
+      const receiptCode = 'KP-2026-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+      const timeStr = new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) + ' WIB';
+      const receiptData = { receipt: receiptCode, house: houseKey, nameMasked: maskName(name), time: timeStr, ts: Date.now() };
+
+      try {
+        if (isFirebaseReady) {
+          await runTransaction(db, async (tx) => {
+            const devSnap = await tx.get(usedDeviceRef(localDeviceHash));
+            if (devSnap.exists()) throw new Error('ALREADY_DEVICE');
+
+            if (appState.verifyMode === 'device_house') {
+              const houseSnap = await tx.get(usedHouseRef(houseKey));
+              if (houseSnap.exists()) throw new Error('ALREADY_HOUSE');
+              tx.set(usedHouseRef(houseKey), { ts: Date.now(), receipt: receiptCode });
+            }
+
+            tx.set(usedDeviceRef(localDeviceHash), receiptData);
+            tx.update(tallyDocRef(), { [candId]: increment(1) });
+            const regRef = doc(registryColRef(), receiptCode);
+            tx.set(regRef, receiptData);
+          });
+        } else {
+          // Local preview fallback
+          appState.votes[candId] = (appState.votes[candId] || 0) + 1;
+          appState.attendance.unshift(receiptData);
+          saveLocalState();
+        }
+
+        localReceipt = receiptData;
+        localStorage.setItem(RECEIPT_KEY, JSON.stringify(receiptData));
+        renderAll();
+        showToast(`Suara sah berhasil dikirim! Kode tanda terima: ${receiptCode}`);
+      } catch (err) {
+        if (err.message === 'ALREADY_DEVICE') {
+          showToast('Perangkat ini sudah pernah memilih di sistem!');
+        } else if (err.message === 'ALREADY_HOUSE') {
+          showToast(`No. Blok/Rumah ${houseKey} sudah pernah menggunakan hak pilih!`);
+        } else {
+          console.error(err);
+          showToast('Terjadi kendala saat menyimpan suara. Coba beberapa saat lagi.');
+        }
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i data-lucide="lock" class="w-4 h-4 text-gold-400"></i><span>Konfirmasi &amp; Kirim Suara Rahasia</span>';
+        if (window.lucide) lucide.createIcons();
+      }
+    });
+
+    // ==================== ADMIN PANEL LOGIC ====================
+    document.getElementById('adminPinForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const pin = document.getElementById('adminPinInput').value.trim();
+      if (pin === String(appState.adminPin || '2026')) {
+        document.getElementById('adminPinGate').classList.add('hidden');
+        document.getElementById('adminPanelContent').classList.remove('hidden');
+        renderAdminPanelFields();
+        showToast('Berhasil masuk ke Panel Panitia.');
+      } else {
+        showToast('PIN Panitia salah!');
+      }
+    });
+
+    function renderAdminPanelFields() {
+      const dptEl = document.getElementById('adminDptInput');
+      if (dptEl) dptEl.value = appState.dpt;
+      const vmEl = document.getElementById('adminVerifyMode');
+      if (vmEl) vmEl.value = appState.verifyMode;
+      const tcEl = document.getElementById('adminTokenCount');
+      if (tcEl) tcEl.textContent = (appState.tokens || []).length;
+
+      const editor = document.getElementById('adminCandidatesEditor');
+      if (editor) {
+        editor.innerHTML = appState.candidates.map(c => `
+          <div class="p-3.5 rounded-xl bg-white border border-platinum-200 space-y-2">
+            <div class="font-bold text-navy-900">Calon ${c.num}: ${c.name}</div>
+            <div>
+              <label class="text-[11px] text-platinum-500">Upload Foto Calon ${c.num}:</label>
+              <input type="file" accept="image/*" onchange="window.handleImageUpload(event, '${c.id}')" class="text-xs w-full mt-0.5" />
+            </div>
+            <textarea id="editVisi_${c.id}" rows="2" class="w-full px-3 py-2 rounded-lg border border-platinum-300 text-xs" placeholder="Visi">${c.visi}</textarea>
+            <textarea id="editMisi_${c.id}" rows="2" class="w-full px-3 py-2 rounded-lg border border-platinum-300 text-xs" placeholder="Misi">${c.misi}</textarea>
+            <button type="button" onclick="window.adminSaveCandidate('${c.id}')" class="px-3 py-1.5 rounded-lg bg-navy-900 text-white text-xs font-bold">Simpan Profil Calon ${c.num}</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    async function saveConfigPartial(patch) {
+      Object.assign(appState, patch);
+      if (isFirebaseReady) {
+        await updateDoc(configDocRef(), patch);
+      } else {
+        saveLocalState();
+      }
+      renderAll();
+    }
+
+    window.adminSetStatus = async (status) => {
+      await saveConfigPartial({ status });
+      showToast(`Status pemilihan diubah menjadi: ${status.toUpperCase()}`);
+    };
+    window.adminSaveDpt = async () => {
+      const val = Math.max(1, Number(document.getElementById('adminDptInput').value) || 100);
+      await saveConfigPartial({ dpt: val });
+      showToast(`Jumlah DPT diperbarui menjadi ${val}.`);
+    };
+    window.adminSaveVerifyMode = async () => {
+      const mode = document.getElementById('adminVerifyMode').value;
+      await saveConfigPartial({ verifyMode: mode });
+      showToast('Mode verifikasi pemilih diperbarui.');
+    };
+    window.adminChangePin = async () => {
+      const np = document.getElementById('adminNewPinInput').value.trim();
+      if (np.length < 4) return showToast('PIN baru minimal 4 karakter.');
+      await saveConfigPartial({ adminPin: np });
+      document.getElementById('adminNewPinInput').value = '';
+      showToast('PIN Panitia berhasil diperbarui.');
+    };
+    window.adminGenerateTokens = async () => {
+      const newTokens = [];
+      for (let i = 0; i < 10; i++) {
+        newTokens.push('KP' + Math.random().toString(36).slice(2, 6).toUpperCase());
+      }
+      const merged = [...(appState.tokens || []), ...newTokens];
+      await saveConfigPartial({ tokens: merged });
+      showToast('10 token unik baru berhasil dibuat.');
+    };
+    window.copyTokensToClipboard = () => {
+      const txt = (appState.tokens || []).join('\n');
+      if (!txt) return showToast('Belum ada token. Klik Buat 10 Token terlebih dahulu.');
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Semua token berhasil disalin ke clipboard!');
+    };
+    window.adminSaveCandidate = async (id) => {
+      const visi = document.getElementById(`editVisi_${id}`).value.trim();
+      const misi = document.getElementById(`editMisi_${id}`).value.trim();
+      const updated = appState.candidates.map(c => c.id === id ? { ...c, visi, misi } : c);
+      await saveConfigPartial({ candidates: updated });
+      showToast(`Visi & Misi Calon ${id} tersimpan.`);
+    };
+
+    window.handleImageUpload = async (event, target) => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        const img = new Image();
+        img.onload = async () => {
+          const canvas = document.createElement('canvas');
+          const maxW = target === 'poster' ? 1000 : 480;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+          if (target === 'poster') {
+            await saveConfigPartial({ poster: dataUrl });
+            showToast('Poster resmi berhasil diunggah!');
+          } else {
+            const updated = appState.candidates.map(c => c.id === target ? { ...c, photo: dataUrl } : c);
+            await saveConfigPartial({ candidates: updated });
+            showToast(`Foto Calon ${target} berhasil diperbarui!`);
+          }
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.openResetConfirmModal = () => {
+      document.getElementById('resetConfirmText').value = '';
+      document.getElementById('resetModal').classList.remove('hidden');
+    };
+
+    window.executeResetPolling = async () => {
+      if (document.getElementById('resetConfirmText').value.trim().toUpperCase() !== 'RESET') {
+        return showToast('Ketik RESET dengan benar untuk konfirmasi.');
+      }
+      if (isFirebaseReady) {
+        await setDoc(tallyDocRef(), { '1': 0, '2': 0, '3': 0 });
+        const devSnap = await getDocs(collection(db, 'artifacts', appId, 'public', 'data', 'used_devices'));
+        for (const d of devSnap.docs) await deleteDoc(d.ref);
+        const houseSnap = await getDocs(collection(db, 'artifacts', appId, 'public', 'data', 'used_houses'));
+        for (const d of houseSnap.docs) await deleteDoc(d.ref);
+        const regSnap = await getDocs(registryColRef());
+        for (const d of regSnap.docs) await deleteDoc(d.ref);
+      } else {
+        appState.votes = { '1': 0, '2': 0, '3': 0 };
+        appState.attendance = [];
+        saveLocalState();
+      }
+      localReceipt = null;
+      localStorage.removeItem(RECEIPT_KEY);
+      window.closeModal('resetModal');
+      renderAll();
+      showToast('Seluruh suara & kunci perangkat berhasil direset ke 0.');
+    };
+
+    window.exportCsvRekap = () => {
+      const lines = ['No,Blok/Rumah,Nama Pemilih,Kode Struk,Waktu Voting'];
+      (appState.attendance || []).forEach((a, i) => {
+        lines.push(`${i + 1},"${a.house}","${a.nameMasked}","${a.receipt}","${a.time}"`);
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'rekap_pemilihan_rt_kavling_platinum.csv';
+      link.click();
+      URL.revokeObjectURL(url);
+      showToast('File CSV rekap berhasil diunduh.');
+    };
+
+    // ==================== UI HELPERS ====================
+    window.openCandidateModal = (id) => {
+      const c = appState.candidates.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById('modalCandNum').textContent = c.num;
+      document.getElementById('modalCandName').textContent = c.name;
+      document.getElementById('modalCandVisi').textContent = c.visi;
+      document.getElementById('modalCandMisi').textContent = c.misi;
+      document.getElementById('candidateModal').classList.remove('hidden');
+    };
+    window.openAdminModal = () => {
+      document.getElementById('adminModal').classList.remove('hidden');
+    };
+    window.closeModal = (id) => document.getElementById(id).classList.add('hidden');
+    window.navigateToSection = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    window.closeMobileMenu = () => document.getElementById('mobileMenu').classList.add('hidden');
+    window.toggleChartType = (type) => {
+      currentChartType = type;
+      document.getElementById('btnChartBar').className = type === 'bar' ? 'px-4 py-2 rounded-xl text-xs font-bold bg-navy-900 text-white' : 'px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-platinum-300 text-navy-800';
+      document.getElementById('btnChartDoughnut').className = type === 'doughnut' ? 'px-4 py-2 rounded-xl text-xs font-bold bg-navy-900 text-white' : 'px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-platinum-300 text-navy-800';
+      renderResults();
+    };
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      t.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('translate-y-24', 'opacity-0'), 3800);
+    }
+
+    function updateCountdown() {
+      const target = new Date('2026-12-19T08:00:00+07:00').getTime();
+      const diff = Math.max(0, target - Date.now());
+      document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('cd-minutes').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('cd-seconds').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+      if (diff === 0 && appState.status === 'open') {
+        document.getElementById('countdownLabel').textContent = 'Pemungutan Suara Berlangsung';
+      } else if (appState.status === 'final') {
+        document.getElementById('countdownLabel').textContent = 'Pemungutan Suara Ditutup / Final';
+      }
+    }
+
+    function renderGallery() {
+      document.getElementById('galleryGrid').innerHTML = GALLERY_ITEMS.map((g, i) => `
+        <button type="button" onclick="window.openLightbox(${i})" class="group relative rounded-2xl overflow-hidden aspect-[4/3] bg-navy-900 text-left shadow-sm">
+          <img src="${g.img}" alt="${g.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-transparent to-transparent flex items-end p-4">
+            <span class="text-white text-sm font-bold">${g.title}</span>
+          </div>
+        </button>
+      `).join('');
+    }
+    window.openLightbox = (i) => {
+      document.getElementById('lightboxImg').src = GALLERY_ITEMS[i].img;
+      document.getElementById('lightboxCaption').textContent = GALLERY_ITEMS[i].title;
+      document.getElementById('lightboxModal').classList.remove('hidden');
+    };
+
+    // Mobile Menu & Navbar Scroll
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+    window.addEventListener('scroll', () => {
+      const navbar = document.getElementById('navbar');
+      const scrolled = window.scrollY > 50;
+      const brand = navbar.querySelector('.nav-brand-text');
+      const sub = navbar.querySelector('.nav-brand-sub');
+      const links = navbar.querySelectorAll('.nav-link');
+      if (scrolled) {
+        navbar.classList.remove('glass-nav-top', 'border-white/10');
+        navbar.classList.add('glass-nav', 'border-platinum-200', 'shadow-sm');
+        brand.classList.replace('text-white', 'text-navy-900');
+        sub.classList.replace('text-platinum-300', 'text-platinum-500');
+        links.forEach(l => { l.classList.remove('text-white/90'); l.classList.add('text-navy-800'); });
+      } else {
+        navbar.classList.add('glass-nav-top', 'border-white/10');
+        navbar.classList.remove('glass-nav', 'border-platinum-200', 'shadow-sm');
+        brand.classList.replace('text-navy-900', 'text-white');
+        sub.classList.replace('text-platinum-500', 'text-platinum-300');
+        links.forEach(l => { l.classList.add('text-white/90'); l.classList.remove('text-navy-800'); });
+      }
+    }, { passive: true });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+
+    // Start App
+    renderGallery();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    if (window.lucide) lucide.createIcons();
+    initBackend();
+  </script>
+</body>
+</html>
